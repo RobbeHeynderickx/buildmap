@@ -67,7 +67,7 @@ your project's name, not your files.
 
 - GitHub allows 10 searches a minute without a login and 30 with the CLI.
 - Code inspection without a login is limited to 60 file-tree reads an hour.
-- A scan takes a few minutes.
+- A scan takes a few minutes: 5 to 9 in our tests, longest with ten needs.
 - A search that is refused or fails is retried once. Searches that were skipped
   are listed in the report under "Not checked".
 - Claude reads pages through a small model that can misread a detail. Check the
