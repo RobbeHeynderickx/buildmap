@@ -46,10 +46,11 @@ step 2.
 ## 3. Whole-project search
 
 At most 2 searches for a repo that already does the entire project. Use
-`WebFetch` on this URL, words joined with `+`, 2-3 generic terms, where
-`CUTOFF` is today minus 12 months as `YYYY-MM-DD`:
+`WebFetch` on this URL, words joined with `+`, 2-3 generic terms. It returns
+the most-starred matches first, with no date filter, so that finished tools
+that are rarely updated are not missed:
 
-`https://api.github.com/search/repositories?q=<terms>+archived:false+pushed:%3ECUTOFF&per_page=5`
+`https://api.github.com/search/repositories?q=<terms>+archived:false&sort=stars&order=desc&per_page=5`
 
 Ask `WebFetch` to copy `full_name`, `description`, `stargazers_count`,
 `pushed_at`, `archived`, `license` and `html_url` for every item, null where a
@@ -60,8 +61,12 @@ here or continue. In a non-interactive run, continue without asking. If a search
 
 ## 4. Needs breakdown
 
-Split the project into 5-10 needs. Tag each one `task`, `workflow` or `tool`
-and give it two sets of search terms, 2-3 plain words each.
+First name the project's stack: the programming languages or platform, taken
+from the description or from the manifest in step 2. If neither says, the stack
+is `unknown`. Do not guess it.
+
+Then split the project into 5-10 needs. Tag each one `task`, `workflow` or
+`tool` and give it two sets of search terms, 2-3 plain words each.
 
 - A need that is a few lines of code goes on the "just write it" list and is
   not searched.
@@ -75,8 +80,9 @@ added to the command. If it fails for any reason, the GitHub CLI is not
 available: tell the user so with the reason (not installed, signed out, or not
 permitted) and use `no-login`.
 
-Show the needs list, including covered and "just write it" items, so the user
-can correct it. Then ask both choices with `AskUserQuestion`:
+Show the stack and the needs list, including covered and "just write it" items,
+so the user can correct them. If the stack is `unknown`, say that naming it
+gives better matches. Then ask both choices with `AskUserQuestion`:
 
 - **GitHub access:** no login (10 searches a minute) or GitHub CLI (30 a minute,
   adds code search). Mark the CLI as not available if the check failed. If the
@@ -93,7 +99,8 @@ Build this block exactly, with every field filled in:
 
 ```
 PROJECT: <one paragraph, generic words only>
-LANGUAGE: <language the user writes in>
+STACK: <programming languages or platform the project uses, or "unknown">
+REPLY LANGUAGE: <human language to write the report in, such as English or Dutch>
 USE: <personal | open-source | commercial | unknown>
 ACCESS: <no-login | cli>
 DEPTH: <readme | code>
@@ -107,8 +114,9 @@ JUST WRITE IT:
 - <need that is a few lines of code>
 ```
 
-`USE` comes from what the user said, otherwise `unknown`. An empty "just write
-it" list is `- none`.
+`USE` comes from what the user said, otherwise `unknown`. `STACK` comes from
+step 4. `REPLY LANGUAGE` is the human language the user writes in, never a
+programming language. An empty "just write it" list is `- none`.
 
 Send only this block to the agent `whatsleft:whatsleft` (named `whatsleft` when
 installed by hand) and wait for its report. If neither exists, say so and stop.

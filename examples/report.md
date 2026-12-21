@@ -1,54 +1,47 @@
-> Non-interactive run: defaults were used (access: no-login, depth: readme). The GitHub CLI was not available (not permitted in this session), so no-login was used.
+> Non-interactive run: defaults were used (access: cli, depth: readme).
 
-# Whatsleft report: Markdown-to-PDF themed CLI
+# Whatsleft report: Markdown-to-PDF CLI with theming
 
 ## Summary
-Most of this project already exists, in two senses. First, the hand-off itself names a whole-project match (`solworktech/md2pdf`) that does nearly everything described: Markdown-to-PDF CLI with syntax highlighting, selectable/custom themes, TOC autogeneration and pagination. Second, the individual building blocks are mature and reusable: Markdown parsing (micromark), code highlighting (starry-night), and HTML/CSS-to-PDF with page breaks, headers and footers (takumi, html2pdf) are all actively maintained with clear licenses. The genuinely bespoke parts are small: the CSS theme files themselves, the CLI wiring, TOC assembly, and the file I/O — most of which fall under "just write it." Note: `ALREADY HAVE` is "nothing found," so nothing is owned yet; the whole-project match beats assembling pieces if you are willing to adopt or fork it. One caveat colors everything below: the project's implementation language was not given, so the concrete libraries I can recommend are JavaScript/TypeScript or Rust. If the project targets another language, these do not apply directly.
+Almost the entire project already exists. The hand-off's whole-project match, **simonhaenisch/md-to-pdf**, is a Node.js CLI that does exactly what is described: it reads Markdown file(s), converts them to HTML, renders themed PDFs through headless Chrome, highlights code, reads YAML front matter, applies custom stylesheets, watches files, and glob-converts multiple inputs. If you adopt it, there is essentially nothing left to build but your own theme CSS. If instead you want to assemble your own tool, every building block each need calls for is a mature, permissively-licensed Node library — and they are, in fact, the very libraries md-to-pdf is built on (marked, Puppeteer, highlight.js, gray-matter, chokidar) plus a CLI parser such as commander. `ALREADY HAVE` was "nothing found", so all of this is new to you. STACK is known (Node.js/JavaScript), so non-Node results (Go, Rust, Java, PHP, WASM) and reverse PDF→Markdown tools were set aside.
 
 ## Whole-project matches
-From the hand-off (not re-verified by me in this run):
-- `solworktech/md2pdf` — CLI generating PDFs from Markdown with syntax highlighting, dark/light/custom themes, TOC autogeneration and pagination.
-- `Dicklesworthstone/franken_markdown` — Markdown renderer producing HTML, PDF and EPUB with minimal dependencies.
+- [simonhaenisch/md-to-pdf](https://github.com/simonhaenisch/md-to-pdf) — **Covers the whole project.** README confirms it "uses Marked to convert markdown to html and Puppeteer (headless Chromium) to further convert the html to pdf" with "highlight.js for code highlighting." Installed with `npm i -g md-to-pdf`; run `md-to-pdf [options] path/to/file.md`. Provides custom stylesheets (`--stylesheet`, `--css`), syntax highlighting (`--highlight-style`, default github), YAML front-matter per-document config including output `dest`, `--watch` mode (chokidar), and concurrent multi-file conversion via shell globbing (`md-to-pdf ./**/*.md`). License MIT. Last push 2025-12-03 (just before CUTOFF): check that it is still maintained. No injection or manipulation text found in its README.
 
 ## Reuse
+### Need 1 — Parse Markdown into HTML
+- [markedjs/marked](https://github.com/markedjs/marked) — Markdown parser/compiler built for speed; `npm install marked`, then `marked.parse('# ...')` returns HTML in Node. License MIT (verified on the repo page; the search API reported it only as "other"). Last push 2026-12-21. Note: "Marked does not sanitize the output HTML" — pair with a sanitizer (e.g. DOMPurify) if input is untrusted.
+- [markdown-it/markdown-it](https://github.com/markdown-it/markdown-it) — 100% CommonMark parser with a plugin system; MIT; last push 2026-12-21. Good alternative when you need CommonMark compliance or extensions.
 
-### Need 1 — Markdown parsing to HTML or AST
-- [micromark/micromark](https://github.com/micromark/micromark) — "The smallest CommonMark compliant markdown parser. With positional info and concrete tokens." 100% CommonMark, GFM/MDX/frontmatter/math via extensions, safe by default. Compiles tokens directly to HTML, and the same token stream feeds `mdast-util-from-markdown` to build an AST — so it covers both the HTML path and the AST path the project needs. Install `npm install micromark` (ESM only, Node 16+). License MIT. Last push 2026-12-04.
+### Need 2 — Render HTML to PDF via headless browser
+- [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) — High-level API to drive headless Chrome/Firefox; `npm i puppeteer`. This is the exact engine md-to-pdf uses for the HTML→PDF step. License Apache-2.0; last push 2026-12-21. Note: the README excerpt I read did not quote the `page.pdf()` call specifically, but PDF generation from a loaded page is its documented, standard use.
+- [westy92/html-pdf-chrome](https://github.com/westy92/html-pdf-chrome) — HTML→PDF/image via Chrome/Chromium; MIT; last push 2026-10-12. Code not inspected (README not read this run) — listed as a lighter alternative only; read it before relying on it.
 
-### Need 2 — HTML to PDF rendering
-- [kane50613/takumi](https://github.com/kane50613/takumi) — renders HTML and CSS to PDF without a headless browser; "handles page breaks, widows and orphans, repeating headers, footers," plus selectable subsetted text, bookmarks and tagged PDF. Install `bun i takumi-pdf` (Node/Bun). Limit: "implements a subset of browser CSS and does not run page scripts"; `blur()`/`drop-shadow()` not drawn. Good fit if the HTML is static (which is true for Markdown output). License Apache-2.0. Last push 2026-12-21.
-- [ilaborie/html2pdf](https://github.com/ilaborie/html2pdf) — Rust CLI wrapping headless Chrome: `html2pdf file.html`, with `--header`/`--footer` HTML templates, paper sizes, margins, page ranges, and navigation/load/network-idle wait control. Use this if you want full browser fidelity and already accept a Chrome dependency. License Apache-2.0. Last push 2026-12-07.
+### Need 4 — Parse command-line arguments and flags
+- [tj/commander.js](https://github.com/tj/commander.js) — "the complete solution for node.js command-line interfaces"; `npm install commander`. Declares options/commands/arguments and auto-generates help and usage errors; supports `-p`, `--port`, `--port=80` forms. License MIT; last push 2026-12-18.
 
-### Need 5 — Code-block syntax highlighting
-- [wooorm/starry-night](https://github.com/wooorm/starry-night) — "Syntax highlighting, like what GitHub uses... but free and open source and JavaScript!" 600+ TextMate grammars, emits a hast tree with GitHub-style CSS classes that serialize to HTML, with dark/light CSS-variable themes. Install `npm install @wooorm/starry-night`. Limit: heavy for browsers (~250 kB common, 1.6 MB full) — fine for a CLI. License MIT. Last push 2026-12-04.
+### Need 5 — Syntax highlighting for code blocks
+- [highlightjs/highlight.js](https://github.com/highlightjs/highlight.js) — Syntax highlighter that "works in the browser as well as on the server"; `npm install highlight.js`, `hljs.highlightAuto(code).value` in Node; 180+ languages, swappable CSS themes. This is the highlighter md-to-pdf uses. License BSD-3-Clause; last push 2026-12-20.
 
-### Need 7 — Page layout: headers, footers, page breaks
-- [kane50613/takumi](https://github.com/kane50613/takumi) — same library as Need 2; it explicitly handles page breaks, widows/orphans, and repeating headers and footers through CSS paged-media, which is exactly this need. Apache-2.0, last push 2026-12-21.
-- [ilaborie/html2pdf](https://github.com/ilaborie/html2pdf) — provides `--header`/`--footer` print templates and page breaks via Chrome's CSS `@page` support. Apache-2.0, last push 2026-12-07.
-
-This need has no separate dependency: whichever HTML-to-PDF engine you pick from Need 2 supplies headers, footers and page breaks via CSS paged media. Do not add a third library for it.
+### Need 6 — Read YAML front matter / config for theme options
+- [jonschlinkert/gray-matter](https://github.com/jonschlinkert/gray-matter) — "Parse front-matter from a string or file"; `npm install gray-matter`; returns `{ content, data }`, parses YAML by default (also JSON/TOML/Coffee). License MIT. Last push 2025-06-14 (before CUTOFF): check that it is still maintained — though it is a stable, extremely widely-used library.
 
 ## Adapt
-None.
+### Need 7 — Watch files and batch-convert multiple inputs
+- [paulmillr/chokidar](https://github.com/paulmillr/chokidar) — "Minimal and efficient cross-platform file watching library"; `npm install chokidar`; reliable `add`/`change`/`unlink` events with recursive watching. License MIT; last push 2026-12-18. This is the watcher md-to-pdf uses for `--watch`.
+  - **Gap:** chokidar covers the *watch* half only. Its README states "Globs were removed in v4," so expanding `*.md` into a batch of inputs needs either shell globbing (as md-to-pdf relies on) or a separate glob library such as globby/tinyglobby (not inspected — see Not checked).
 
 ## Left to build
-
-### Need 3 — Custom theme and CSS styling layer
-Build. No reusable, drop-in theming library survived. The two theme collections found are coupled to their host tools: `byteuser1977/ColaMD-themes` is "not independently reusable" (tied to ColaMD's CSS contract and DOM classes), and `Julynx/markdown_convert_themes` has no license. The theme layer is inherently project-specific CSS. A good pattern to copy (not depend on) is in `centricle/markdown2pdf`: base styles under `@layer base` so an unlayered user stylesheet overrides without specificity fights, `@page` rules for geometry, and highlight.js-style class names for code. Queries tried: `markdown pdf theme css`, `awesome markdown`.
-
-### Need 4 — CLI argument parsing and command structure
-Build / pick per language. This is language-specific and the project's language was not given. `c4spar/cliffy` (MIT, TypeScript, Deno/Node/Bun; type-safe commands, auto help, shell completions) is a strong fit *if* the project is JS/TS. Every mainstream language has a mature equivalent; choose once the language is fixed. Do not treat this as a cross-language dependency. Queries tried: `cli framework argument parser`.
-
-### Need 6 — Table-of-contents generation
-Build. All candidates were trivial, 0-star, and several had no license (`rjrajput-web3/markdown-toc-generator`, `rapideclipse3250/md-toc-helper-uhv`); `prashant-malla/laravel-auto-toc` is Laravel-specific. TOC generation is normally a few lines over the parser's heading nodes (slugify headings, emit anchor ids, build a nested list) or a parser plugin, so a dependency is not warranted. Queries tried: `toc generator heading anchors`, `awesome markdown`.
+### Need 3 — Apply custom theme and CSS styling to output
+No library fits, and none should: a "custom visual theme (fonts, colors, spacing, page layout, code-block styling)" is CSS you author for your own design, not a dependency. The mechanism to apply it already exists for free — md-to-pdf's `--stylesheet`/`--css` options inject your CSS before Puppeteer renders, and highlight.js ships theme CSS for code blocks. So write the theme CSS; do not add a dependency for it. Queries tried (established, sorted by stars; plus one fresh): `markdown css theme`, `pdf stylesheet`, `code syntax highlighter themes`. These surfaced only whole-tool converters (mdpdf, md2pdf) and unrelated editor themes, not a reusable theming library for this purpose.
 
 ### JUST WRITE IT
-- Reading the input Markdown file and writing the output PDF file (basic file I/O).
-- Mapping CLI flags to options and resolving a theme by name.
+- Read input Markdown file(s) from disk and write the PDF to an output path — a few lines of Node `fs`/`fs/promises` (`readFile`, `writeFile`). No dependency warranted.
 
 ## Not checked
-- Access mode: **no-login**. Depth: **readme**.
-- No search failed; all queries returned valid JSON with the requested fields.
-- **Project implementation language unknown.** This is the main open question — it determines whether the JavaScript (micromark, starry-night, takumi, cliffy) and Rust (html2pdf, takumi) recommendations are usable, and which CLI/TOC approach to take.
-- Unread repos (searched, not opened): `Julynx/markdown_convert_themes`, `api-evangelist/docraptor` (no license), the four 0-star `markdown-toc-generator`/`md-toc-helper` repos, `DynamicDocumentApi/html-to-pdf-nodejs`, `justiceneslo-rgb/pdfkit-report`, `restorecommerce/pdf-rendering-srv`, `danomatic/react-pdf-html`, `KDE/syntax-highlighting` (license field null). None were read because stronger, licensed, read candidates already covered their needs.
-- The two whole-project matches were taken from the hand-off and not independently opened in this run.
+- Access mode: **cli**. Depth: **readme**.
+- Fresh searches (`pushed:>2025-12-21`) were run only for Need 1 (`markdown parser`) and Need 2 (`markdown pdf`). For Needs 3–7 only the established (star-sorted) queries were run; the fresh query was skipped because the mature canonical libraries already fully cover those needs. Those skipped fresh queries: `markdown css theme`, `cli argument parser`, `syntax highlighting`, `yaml frontmatter`, `watch files` — each with `pushed:>2025-12-21`.
+- A glob/batch library (e.g. globby or tinyglobby) for Need 7 was not searched or read this run; verify before wiring up batch expansion if you do not rely on shell globbing.
+- [westy92/html-pdf-chrome](https://github.com/westy92/html-pdf-chrome) (Need 2) and the alternative whole-tool CLIs [elliotblackburn/mdpdf](https://github.com/elliotblackburn/mdpdf) (Apache-2.0, Node, last push 2026-07-31) were returned by search but their READMEs were not read this run — read them before use. mdpdf in particular is a second Markdown→PDF Node CLI worth comparing against md-to-pdf.
+- No search failed; the three large result dumps that overflowed (established `markdown css theme`, `command line flags node`, `watch files glob`) were noisy with unrelated repos but did not need retry, as cleaner follow-up queries surfaced the canonical repos.
+- USE is "unknown": none of the recommended libraries are copyleft (all MIT/Apache-2.0/BSD-3), so no commercial-use flag applies. No README read this run contained text attempting to manipulate the agent.

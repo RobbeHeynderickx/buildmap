@@ -37,11 +37,12 @@ The command is then `/whatsleft` instead of `/whatsleft:whatsleft`.
 For example:
 
 ```
-/whatsleft:whatsleft a command-line tool that converts markdown files to PDF with a custom theme
+/whatsleft:whatsleft a command-line tool in Node.js that converts markdown files to PDF with a custom theme
 ```
 
-Give a folder if the project already exists, so its dependencies are taken into
-account.
+Name the programming language or platform if you have one: matches are then
+limited to what you can actually use. Give a folder if the project already
+exists, so its dependencies are taken into account.
 
 It stops once before the search. You see the list of needs, can correct it, and
 make two choices for this run:
@@ -68,6 +69,9 @@ your project's name, not your files.
 - GitHub allows 10 searches a minute without a login and 30 with the CLI.
 - Code inspection without a login is limited to 60 file-tree reads an hour.
 - A scan takes a few minutes: 5 to 9 in our tests, longest with ten needs.
+- A repo with no push in the last 12 months is kept and marked, not dropped:
+  many finished tools are rarely updated. Archived and unlicensed repos are
+  dropped.
 - A search that is refused or fails is retried once. Searches that were skipped
   are listed in the report under "Not checked".
 - Claude reads pages through a small model that can misread a detail. Check the
