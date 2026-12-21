@@ -1,0 +1,6 @@
+{
+  "name": "whatsleft",
+  "description": "Find out what already exists on GitHub before you build.",
+  "owner": { "name": "Robbe Heynderickx" },
+  "plugins": [{ "name": "whatsleft", "source": "./" }]
+}
