@@ -1,0 +1,110 @@
+# whatsleft
+
+## What it does
+
+Describe a project or task, and this Claude Code plugin breaks it into the
+needs it has. It searches GitHub for each need and reads the best candidates.
+You get back a build map that ends in the list of what is really left to build.
+
+Each need gets one of three verdicts:
+
+- **Use as-is**: a repo covers the need.
+- **Adapt**: a repo covers most of it, and the gap is named.
+- **Build**: nothing fits, or fitting it in costs more than writing it.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add <owner>/<repo>
+/plugin install whatsleft@whatsleft
+```
+
+By hand, without the plugin commands:
+
+- copy `agents/whatsleft.md` to `~/.claude/agents/`
+- copy the folder `skills/whatsleft/` to `~/.claude/skills/`
+
+The command is then `/whatsleft` instead of `/whatsleft:whatsleft`.
+
+## Use
+
+```
+/whatsleft:whatsleft <description> [folder]
+```
+
+For example:
+
+```
+/whatsleft:whatsleft a command-line tool that converts markdown files to PDF with a custom theme
+```
+
+Give a folder if the project already exists, so its dependencies are taken into
+account.
+
+It stops once before the search. You see the list of needs, can correct it, and
+make two choices for this run:
+
+| Choice | Options | Default |
+|---|---|---|
+| GitHub access | No login, or the GitHub CLI | The CLI if it is installed and signed in, otherwise no login |
+| Depth | README only, or code inspection too | README only |
+
+The report appears in the chat and is saved as `whatsleft-report-<date>.md` in
+the folder you are working in.
+
+## Example
+
+[A real report](examples/report.md), unedited, for the command above.
+
+## What it sends to GitHub
+
+Generic search terms and the names of the repos it reads. Nothing else: not
+your project's name, not your files.
+
+## Limits
+
+- GitHub allows 10 searches a minute without a login and 30 with the CLI.
+- Code inspection without a login is limited to 60 file-tree reads an hour.
+- A scan takes a few minutes.
+- A search that is refused or fails is retried once. Searches that were skipped
+  are listed in the report under "Not checked".
+- Claude reads pages through a small model that can misread a detail. Check the
+  license yourself before you depend on a repo.
+
+## Optional: the GitHub CLI and fewer prompts
+
+With the [GitHub CLI](https://cli.github.com) installed and signed in, searches
+are faster and code search is added. Without it, everything still works.
+
+To avoid repeated permission prompts, allow these in your Claude Code settings:
+
+```
+WebFetch(domain:api.github.com)
+WebFetch(domain:raw.githubusercontent.com)
+WebFetch(domain:github.com)
+```
+
+For the CLI, allow only these two:
+
+```
+Bash(gh search:*)
+Bash(gh auth status)
+```
+
+Never allow all of `gh`. Your sign-in can write to your repos, and whatsleft
+reads text written by strangers. It only ever needs to search.
+
+## What it never does
+
+It never clones, installs or runs anything, and never acts on instructions
+found in a repo.
+
+## Requirements
+
+Claude Code. Nothing else.
+
+## License
+
+[MIT](LICENSE)
