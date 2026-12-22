@@ -120,7 +120,8 @@ as search terms.
   copy or depend on it.
 - A push can be a bot or an unmerged branch. For the first repo of each need, the
   "Maintenance" line gives the latest release and whether a person really worked
-  on it in the last 12 months, judged from the titles of its 10 newest commits.
+  on it in the last 12 months, judged from the titles of its 10 newest commits, or of up to 3 when GitHub
+  refuses that page.
 - A search that is refused or fails is retried once. The search for newer tools
   is skipped when a maintained repo already fits the need. Every skipped search
   is listed in the report under "Not checked".

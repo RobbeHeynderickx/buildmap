@@ -362,16 +362,21 @@ end, because GitHub refuses pages that are fetched in a burst:
   title. Copy, do not guess. If the feed has no `entry`, answer: no releases. If
   this is an error, copy the status and message."
 
-If the commits page is refused (HTTP 429 or 403), do not retry it at once. Go
-on with your other work and retry it once near the end of the run. If it is
-refused again, read
-`https://api.github.com/repos/<owner>/<repo>/commits?per_page=3` instead: it
-has its own limit (60 calls an hour without a login, shared with file trees and
-repo lookups). Ask `WebFetch`: "For each object, in order, copy
-`commit.author.date` as YYYY-MM-DD | `commit.author.name` | the first line of
-`commit.message`. Copy, do not summarise or guess. If this is an error, copy the
-status and message." The line then rests on the 3 newest commits, not 10: say
-so in it. Write "not checked" only when both sources were refused, and name both.
+If the commits page is refused (HTTP 429 or 403), do not retry it. Read the
+newest commit from the API instead:
+`https://api.github.com/repos/<owner>/<repo>/commits?per_page=1&page=1`. It has
+its own limit (60 calls an hour without a login, shared with file trees and repo
+lookups). Ask `WebFetch`: "For the one object, copy `commit.author.date` as
+YYYY-MM-DD | `commit.author.name` | the first line of `commit.message`. Copy, do
+not summarise or guess. If this is an error, copy the status and message."
+
+Ask for one commit per call, never more: one long commit message can fill the
+page, and a longer answer gets cut off. If that commit is not a real one and is
+not older than `CUTOFF`, read `page=2`, then `page=3`. Stop at the first real one. Say in the
+line that it rests on the 1, 2 or 3 newest commits. Write that there were no real
+commits only when the newest commit is older than `CUTOFF`; if all 3 are newer
+and none is real, write that the 3 newest are not and that older ones were not
+checked. Write "not checked" only when both sources were refused, and name both.
 
 A real commit is a person changing what the tool does. Commits by a bot, merges
 of a bot's work, and changes to only documentation, license, CI, tests or the
