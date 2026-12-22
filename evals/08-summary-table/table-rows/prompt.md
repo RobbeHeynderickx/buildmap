@@ -1,9 +1,9 @@
 ---
-description: The report has one table row per need, in the summary, that agrees with the sections below it. Needs no network - the evidence is in the prompt.
+description: 'The report has one table row per need, in the summary, that agrees with the sections below it. The evidence is in the prompt, so nothing is fetched. WebFetch is granted for example.org only because the agent does not start without any of its tools; run with --allow-tools "WebFetch(domain:example.org)".'
 tags: [summary-table, no-network]
 max_turns: 10
 timeout_seconds: 600
-allowed_tools: [Agent]
+allowed_tools: [Agent, "WebFetch(domain:example.org)"]
 ---
 
 Send everything below the line to the agent buildmap:buildmap, unchanged, and
