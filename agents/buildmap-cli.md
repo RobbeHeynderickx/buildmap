@@ -390,8 +390,12 @@ tell the user that writing it is simpler, the verdict is Build. If
 `ALREADY HAVE` covers something, say so in the summary: what the user owns beats
 any repo. Name an `own repo` that covers a need there too. The skill has already
 looked at it: never search for it, look it up or fetch it, and never put its name
-in a query. An `own repo` that only may cover a need, and the note that the own
-GitHub repos were not searched, go under `## Not checked`.
+in a query. An `own repo` that only may cover a need goes under `## Not checked`. So does the
+state of the search of the user's own repos, in the words `ALREADY HAVE` gives
+it: searched and none fits, or not searched with its reason. If `ALREADY HAVE`
+says nothing about own repos, write that the hand-off does not say whether they
+were searched. Never state on your own that they were or were not: you did not
+search them and cannot know.
 
 For every need with the verdict Build, pick the repos that came nearest, at most
 2, and for each the one thing that rules it out, such as a missing function, a
@@ -542,6 +546,9 @@ Before you send the report, check it once more:
 - Look at every pair of quotation marks. It holds the one README quote of that
   entry or the quote of a **Warning:** line, word for word as `WebFetch` copied
   it, or you remove the marks.
+- No quotation marks on a **Closest:**, **Reference only:**, **Effort:**,
+  **Gap:** or **Maintenance:** line, and none in the table: say what a README
+  or a page states there in your own words.
 - Every need under `## Left to build` has an **Effort:** line and every **Gap:**
   line ends with a size, each with `(estimate)`. None of them names a length of
   time, and no `JUST WRITE IT` item has one.

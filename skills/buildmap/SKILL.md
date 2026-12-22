@@ -180,6 +180,13 @@ hobby, a club or "I want" does not make it `personal`. `STACK` comes from
 step 4. `REPLY LANGUAGE` is the human language the user writes in, never a
 programming language. An empty "just write it" list is `- none`.
 
+`ALREADY HAVE` always carries the outcome of step 2 for the user's own repos as
+one of its items: an `own repo ...` item, `own GitHub repos searched, none fits`
+or `own GitHub repos not searched (<reason>)`. So it is never only "nothing
+found": write, for example, `nothing found, own GitHub repos searched, none
+fits`. The agent cannot know what you searched, so check this item before you
+send the block.
+
 Send only this block to the agent that belongs to its `ACCESS`:
 
 - `no-login`: `buildmap:buildmap`, which has no shell tool.
