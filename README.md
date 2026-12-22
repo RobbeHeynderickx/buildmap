@@ -78,9 +78,11 @@ your project's name, not your files.
 - The report lists every README it read under "Not checked". A repo that is not
   on that list is not recommended.
 - A scan takes a few minutes: 5 to 10 in our tests, longest with ten needs.
-- A repo with no push in the last 12 months is kept and marked, not dropped:
-  many finished tools are rarely updated. Archived and unlicensed repos are
-  dropped.
+- A repo that has not been updated for a while is kept and marked, not dropped:
+  many finished tools are rarely updated. The mark comes after 6 months for a
+  tool tied to an outside service, API, AI model or fast-moving framework, after
+  24 months for a self-contained library, and after 12 months when the type is
+  unclear. Archived and unlicensed repos are dropped.
 - A search that is refused or fails is retried once. The search for newer tools
   is skipped when a maintained repo already fits the need. Every skipped search
   is listed in the report under "Not checked".

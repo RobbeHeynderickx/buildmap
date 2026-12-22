@@ -165,17 +165,29 @@ look them up. Never fill them in from memory.
 ## Filter
 
 Check every result yourself, because the search's own filters do not always
-apply. Drop a repo when it is archived or has no license. Do not drop a repo
-because its last push is before `CUTOFF`: many finished tools are rarely
-updated. Keep it and add to its entry "No push since <date>: check that it is
-still maintained." The license field is sometimes misread: when it is empty or
-`NOASSERTION` on a repo that fits the need, look at
-`https://github.com/<owner>/<repo>` once before you drop or recommend it.
+apply. Drop a repo when it is archived or has no license. The license field is
+sometimes misread: when it is empty or `NOASSERTION` on a repo that fits the
+need, look at `https://github.com/<owner>/<repo>` once before you drop or
+recommend it.
 
 - `USE: commercial` or `unknown`: keep copyleft licenses (GPL, AGPL, LGPL) and
   flag them "check before commercial use".
 - A license file GitHub cannot name ("Other", `NOASSERTION`): keep the repo and
   write "license unclear, read it first".
+
+Do not drop a repo because its last push is long ago: many finished tools are
+rarely updated. Keep it, and mark it when its last push is before `TODAY` minus
+the limit for its type. Decide the type from its README, once you have read it:
+
+- **Coupled**, limit 6 months: it depends on a third-party service, API or AI
+  model, or plugs into a fast-moving framework.
+- **Self-contained**, limit 24 months: a parser, algorithm, format handler or
+  small utility that needs none of those.
+- **Unclear**, limit 12 months: it fits neither, or the README does not show it.
+
+The mark goes in its entry and names the rule: "No push since <date>, over
+<6 | 12 | 24> months (<coupled to <what> | type unclear | self-contained>):
+check that it is still maintained." A repo within its limit gets no mark.
 
 ## Verify fit
 
@@ -271,7 +283,8 @@ language is `STACK`.
   the same verdict go together under it, so need 5 may come before need 4. For
   each repo give
   `owner/repo` as a link, why it fits, how to use it, the license, the last push
-  date, and exactly one quote from its README: one unbroken piece of a line
+  date with the mark from "Filter" if it is past its limit, and exactly one
+  quote from its README: one unbroken piece of a line
   `WebFetch` copied for you, at most 100 characters, repeated exactly. No `...`,
   no square brackets, no two pieces joined, no code. Apart from
   the quote in a **Warning:** line, these are the only text in quotation marks in
