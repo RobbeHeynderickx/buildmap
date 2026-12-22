@@ -122,6 +122,10 @@ found in a repo.
 
 Claude Code. Nothing else.
 
+## Testing
+
+The test cases and the recall benchmark are in [evals](evals/README.md). They run with `claude plugin eval`.
+
 ## License
 
 [MIT](LICENSE)
