@@ -448,7 +448,8 @@ language is `STACK`.
   only ones in the report, each exactly once and in that order. All needs with
   the same verdict go together under it, so need 5 may come before need 4. For
   each repo give
-  `owner/repo` as a link, why it fits, how to use it, the license, the last push
+  `owner/repo` as a link, why it fits, how to use it, its source note if your
+  own GitHub searches did not return it, the license, the last push
   date with the mark from "Filter" if it is past its limit, and exactly one
   quote from its README: one unbroken piece of a line
   `WebFetch` copied for you, at most 100 characters, repeated exactly. No `...`,
@@ -544,6 +545,10 @@ Before you send the report, check it once more:
 - Every need under `## Left to build` has an **Effort:** line and every **Gap:**
   line ends with a size, each with `(estimate)`. None of them names a length of
   time, and no `JUST WRITE IT` item has one.
+- Every repo under `## Reuse` and `## Adapt` that your own GitHub searches did
+  not return has its source note in its entry, without quotation marks: Known
+  tool, not returned by the search; Found through <owner/repo>'s README; or
+  Found through <registry>. Saying it only under `## Not checked` is not enough.
 - Every query you did not run is listed under `## Not checked`.
 - Every fitting repo that only a registry returned, at most 2 per need, was
   looked up. If not, look it up now, and read it if it ranks in the top 3.
