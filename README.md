@@ -81,6 +81,9 @@ your project's name, not your files.
 - A repo with no push in the last 12 months is kept and marked, not dropped:
   many finished tools are rarely updated. Archived and unlicensed repos are
   dropped.
+- A push can be a bot or an unmerged branch. For the first repo of each need, the
+  "Maintenance" line gives the latest release and whether a person really worked
+  on it in the last 12 months, judged from the titles of its 10 newest commits.
 - A search that is refused or fails is retried once. The search for newer tools
   is skipped when a maintained repo already fits the need. Every skipped search
   is listed in the report under "Not checked".
