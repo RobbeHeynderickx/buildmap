@@ -339,6 +339,13 @@ left for the need, read the README of every repo you picked now, the second one
 too, also when you set them aside on their description: the verdict rests on
 them.
 
+Give every Build need, and the gap of every Adapt entry, one size: `small`
+(hours), `medium` (days) or `large` (weeks). It is an estimate for an
+experienced developer who knows `STACK`, never a promise. For a gap, size only
+what is missing. Between two sizes, take the larger. Hours, days and weeks are
+there to help you choose the word: the report never gives a length of time, a
+cost or any other number for the work.
+
 ## Report
 
 Use exactly these headings, in this order, in English. Write everything else in
@@ -387,7 +394,8 @@ language is `STACK`.
   second remark from the README goes without them. No quote, no entry: a repo you
   cannot
   quote is one you did not read. The `description` from a search result is not
-  a README quote. Under Adapt, add **Gap:** with what is missing.
+  a README quote. Under Adapt, add **Gap:** with what is missing, and end that
+  line with its size, not bold: `Effort: medium (estimate)`.
   End the entry of the first repo of each need, and no other, with
   **Maintenance:** and two short facts from the pages you read for it. First the date
   of the latest release, or that there are none. Then whether there were real
@@ -401,8 +409,10 @@ language is `STACK`.
 - **Left to build**: needs with verdict build, each under the same bold line,
   with, in this order: the reason; a line that starts with **Closest:**; if the
   Filter leaves unlicensed repos for the need, a line that starts with
-  **Reference only:**; the queries tried, with the synonym search marked as
-  such. After the needs, every `JUST WRITE IT` item, without a **Closest:**
+  **Reference only:**; the line
+  `**Effort:** medium (estimate): <the one or two parts that make it hard>`;
+  the queries tried, with the synonym search marked as such. After the needs,
+  every `JUST WRITE IT` item, without a **Closest:** line and without an effort
   line. **Closest:** names the repos you picked under "Verdict", each as a link
   with the one thing that rules it out, in your own words and without a quote.
   Write (not read) in English after a repo whose README you did not read in
@@ -410,7 +420,9 @@ language is `STACK`.
   names each unlicensed repo as a link, with what its approach is, and that it
   has no license, so read it for the approach, do not copy or depend on it. No
   quote. A repo stands on one of the two lines only: an unlicensed repo goes
-  after **Reference only:**, never after **Closest:**.
+  after **Reference only:**, never after **Closest:**. In the effort line and at
+  the end of a **Gap:** line, the size word and `(estimate)` stay in English,
+  like the labels; the hard parts are in `REPLY LANGUAGE`.
 - **Not checked**: always the access mode (`no-login` or `cli`) and the depth
   (`readme` or `code`) by those exact names. Then the line `READMEs read:` in
   English, with every `owner/repo` whose README you fetched in this run, copied
@@ -461,4 +473,7 @@ Before you send the report, check it once more:
 - Look at every pair of quotation marks. It holds the one README quote of that
   entry or the quote of a **Warning:** line, word for word as `WebFetch` copied
   it, or you remove the marks.
+- Every need under `## Left to build` has an **Effort:** line and every **Gap:**
+  line ends with a size, each with `(estimate)`. None of them names a length of
+  time, and no `JUST WRITE IT` item has one.
 - Every query you did not run is listed under `## Not checked`.
