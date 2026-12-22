@@ -1,5 +1,17 @@
 # buildmap
 
+**Find out what already exists on GitHub before you ask Claude Code to build it.**
+
+From [a real report](examples/report.md), for a tool-lending web app in FastAPI and Vue:
+
+| Need | Verdict | What it found |
+|---|---|---|
+| Reservation calendar | Use as-is | [fullcalendar](https://github.com/fullcalendar/fullcalendar) |
+| Printable QR labels | Use as-is | [blabel](https://github.com/Edinburgh-Genome-Foundry/blabel) |
+| Reminder emails | Use as-is | [fastapi-mail](https://github.com/sabuhish/fastapi-mail) |
+| Member login | Adapt | [fastapi-users](https://github.com/fastapi-users/fastapi-users); gap: member and admin roles |
+| Overdue detection | Build | a single query |
+
 ## What it does
 
 Describe a project or task, and this Claude Code plugin breaks it into the
