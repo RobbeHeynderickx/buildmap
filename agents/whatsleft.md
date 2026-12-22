@@ -263,7 +263,7 @@ language is `STACK`.
 
 - **Summary**: one paragraph on how much of the project already exists.
 - **Whole-project matches**: each match from the hand-off, and any known tool
-  you added for the whole project, with what you found when you read it, the
+  you added for the whole project, as a link, with what you found when you read it, the
   license and the last push date, or "None".
 - **Reuse** and **Adapt**: group by need. Start each need with a bold line,
   `**Need 1: <need>**`, never with a heading: the seven headings above are the
