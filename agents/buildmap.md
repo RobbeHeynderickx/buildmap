@@ -187,7 +187,8 @@ the limit for its type. Decide the type from its README, once you have read it:
 
 The mark goes in its entry and names the rule: "No push since <date>, over
 <6 | 12 | 24> months (<coupled to <what> | type unclear | self-contained>):
-check that it is still maintained." A repo within its limit gets no mark.
+check that it is still maintained." Write only that sentence, without how you
+got there. A repo within its limit gets no mark and no remark about the limit.
 
 ## Verify fit
 
