@@ -267,8 +267,9 @@ For every need with the verdict Build, pick the repos that came nearest, at most
 platform the project does not use, no license, or more work to fit in than to
 write. Take that from its README or its search result, never from memory. A
 result that only shares a word with the need did not come near. If no repo was
-left for the need, read the README of the repos you picked now, also when you
-set them aside on their description: the verdict rests on them.
+left for the need, read the README of every repo you picked now, the second one
+too, also when you set them aside on their description: the verdict rests on
+them.
 
 ## Report
 
@@ -329,8 +330,11 @@ Before you send the report, check it once more:
   compare: every repo named under `## Reuse` and `## Adapt`, alternatives
   included, must be on it. If one is not, read its README now or move the repo
   to `## Not checked` as unread. Never add a repo to the line to make it fit.
-- Do the same for every repo on a **Closest:** line: if it is not on the
-  `READMEs read:` line, write (not read) right after its link.
+- Do the same for every repo on a **Closest:** line. If one is not on the
+  `READMEs read:` line and its need had no repo left, read its README now. If that
+  fetch fails, or for any other need, write (not read) right after its link and
+  give only what its search result shows as the thing that rules it out: no
+  language or platform that is not in there.
 - Every need: it appears under exactly one of `## Reuse`, `## Adapt` and
   `## Left to build`, and none of these headings is in the report twice.
 - Every need under `## Left to build` has its **Closest:** line. If no repo was
