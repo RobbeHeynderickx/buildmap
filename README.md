@@ -79,8 +79,10 @@ your project's name, not your files.
   on that list is not recommended.
 - A scan takes a few minutes: 5 to 10 in our tests, longest with ten needs.
 - A repo with no push in the last 12 months is kept and marked, not dropped:
-  many finished tools are rarely updated. Archived and unlicensed repos are
-  dropped.
+  many finished tools are rarely updated. Archived repos are dropped.
+- A repo without a license is never recommended. If nothing else covers the need,
+  the report can name it as "Reference only": read it for the approach, do not
+  copy or depend on it.
 - A search that is refused or fails is retried once. The search for newer tools
   is skipped when a maintained repo already fits the need. Every skipped search
   is listed in the report under "Not checked".
