@@ -266,7 +266,9 @@ For every need with the verdict Build, pick the repos that came nearest, at most
 2, and for each the one thing that rules it out, such as a missing function, a
 platform the project does not use, no license, or more work to fit in than to
 write. Take that from its README or its search result, never from memory. A
-result that only shares a word with the need did not come near.
+result that only shares a word with the need did not come near. If no repo was
+left for the need, read the README of the repos you picked now, also when you
+set them aside on their description: the verdict rests on them.
 
 ## Report
 
@@ -327,11 +329,12 @@ Before you send the report, check it once more:
   compare: every repo named under `## Reuse` and `## Adapt`, alternatives
   included, must be on it. If one is not, read its README now or move the repo
   to `## Not checked` as unread. Never add a repo to the line to make it fit.
+- Do the same for every repo on a **Closest:** line: if it is not on the
+  `READMEs read:` line, write (not read) right after its link.
 - Every need: it appears under exactly one of `## Reuse`, `## Adapt` and
   `## Left to build`, and none of these headings is in the report twice.
-- Every need under `## Left to build` has its **Closest:** line, and each repo on
-  it is on the `READMEs read:` line or marked (not read). If no repo was left for
-  the need, its synonym search is among the queries: if not, run it now.
+- Every need under `## Left to build` has its **Closest:** line. If no repo was
+  left for the need, its synonym search is among the queries: if not, run it now.
 - With `DEPTH: readme`, no entry says that code was not inspected, in any
   language. Delete it where you wrote it.
 - `## Not checked` names no known tool you could still look up and read: do that
