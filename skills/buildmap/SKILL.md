@@ -149,11 +149,19 @@ hobby, a club or "I want" does not make it `personal`. `STACK` comes from
 step 4. `REPLY LANGUAGE` is the human language the user writes in, never a
 programming language. An empty "just write it" list is `- none`.
 
-Send only this block to the agent `buildmap:buildmap` (named `buildmap` when
-installed by hand). Run it in the foreground (`run_in_background: false`) and
-wait for its report; set no timer. If it is started in the background anyway,
-tell the user in one line that the scan is running and wait for the notice that
-it finished. Then do step 7 in full. If neither agent exists, say so and stop.
+Send only this block to the agent that belongs to its `ACCESS`:
+
+- `no-login`: `buildmap:buildmap`, which has no shell tool.
+- `cli`: `buildmap:buildmap-cli`, which has one for the `gh` searches.
+
+Installed by hand they are named `buildmap` and `buildmap-cli`. Never send a
+`no-login` block to the CLI agent.
+
+Run the agent in the foreground (`run_in_background: false`) and wait for its
+report; set no timer. If it is started in the background anyway, tell the user
+in one line that the scan is running and wait for the notice that it finished.
+Then do step 7 in full. If that agent exists under neither name, say so and
+stop.
 
 ## 7. Deliver
 

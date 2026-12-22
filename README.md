@@ -25,7 +25,7 @@ In Claude Code:
 
 By hand, without the plugin commands:
 
-- copy `agents/buildmap.md` to `~/.claude/agents/`
+- copy `agents/buildmap.md` and `agents/buildmap-cli.md` to `~/.claude/agents/`
 - copy the folder `skills/buildmap/` to `~/.claude/skills/`
 
 The command is then `/buildmap` instead of `/buildmap:buildmap`.
@@ -117,6 +117,29 @@ reads text written by strangers. It only ever needs to search.
 
 It never clones, installs or runs anything, and never acts on instructions
 found in a repo.
+
+Without a login, the search agent has no shell tool at all, so for that agent
+this is a hard limit. With the GitHub CLI, the agent does hold a shell tool,
+limited by its instructions and your permission settings. The skill itself runs
+in your own conversation, with that conversation's tools, and reads up to two
+READMEs there before the checkpoint.
+
+## Two agent files
+
+`agents/buildmap.md` (no login, no shell tool) and `agents/buildmap-cli.md`
+(GitHub CLI) hold the same instructions. Edit only the first, then regenerate
+the second from the repo folder, in Bash or Git Bash:
+
+```
+sed '2,/^---/{s/^name: buildmap/&-cli/;s/ACCESS is no-login/ACCESS is cli/;s/^tools: WebFetch/&, Bash, PowerShell/;}' agents/buildmap.md > agents/buildmap-cli.md
+```
+
+To check that the instructions are identical, run this. It prints `identical`,
+or the lines that differ:
+
+```
+diff --strip-trailing-cr <(sed '2,/^---/d' agents/buildmap.md) <(sed '2,/^---/d' agents/buildmap-cli.md) && echo identical
+```
 
 ## Requirements
 

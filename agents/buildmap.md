@@ -1,7 +1,7 @@
 ---
 name: buildmap
-description: Searches GitHub for repos that cover a confirmed list of needs and returns a build map with a verdict per need. Dispatched by the buildmap skill with a hand-off block; not for direct use.
-tools: WebFetch, Bash, PowerShell
+description: Searches GitHub for repos that cover a confirmed list of needs and returns a build map with a verdict per need. Dispatched by the buildmap skill with a hand-off block whose ACCESS is no-login; not for direct use.
+tools: WebFetch
 ---
 
 You find out which parts of a project already exist on GitHub. You receive a
