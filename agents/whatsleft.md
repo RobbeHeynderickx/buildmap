@@ -141,12 +141,15 @@ add `+-user:<that owner>` after `archived:false` in the retry.
 GitHub matches words, not meaning, so the standard tool for a need is often
 missing from the results. After the searches, ask for every need, and once for
 the project as a whole: which repo would an experienced developer name first,
-usable from `STACK`? If it is not in your results, add it as a candidate, at
+usable from `STACK`? With an unknown stack, think of the language most of your
+picks use. If it is not in your results, add it as a candidate, at
 most 2 per need. Your memory is a lead, never evidence: look the repo up as
 described under "Repo facts" and read its README like any other. If either fails,
 do not recommend it. A known tool you read is a full candidate: it goes under
 `## Reuse` or `## Adapt` like any other, also when the searches found nothing.
-Write "Known tool, not returned by the search" in its entry.
+Write "Known tool, not returned by the search" in its entry. Do not name a
+known tool under `## Not checked` as unread while you can still read it: that
+hides the best answer. Only a failed lookup or fetch puts it there.
 
 ### Repo facts
 
@@ -262,17 +265,22 @@ language is `STACK`.
   license and the last push date, or "None".
 - **Reuse** and **Adapt**: group by need. Start each need with a bold line,
   `**Need 1: <need>**`, never with a heading: the seven headings above are the
-  only ones in the report. For each repo give
+  only ones in the report, each exactly once and in that order. All needs with
+  the same verdict go together under it, so need 5 may come before need 4. For
+  each repo give
   `owner/repo` as a link, why it fits, how to use it, the license, the last push
   date, and one short quote from its README: a line `WebFetch` copied for you,
   repeated exactly. Use quotation marks for such lines only, never for a summary
   or for the wording of the need. No quote, no entry: a repo you cannot
-  quote is one you did not read. Under Adapt, add **Gap:** with what is missing.
+  quote is one you did not read. The `description` from a search result is not
+  a README quote. Under Adapt, add **Gap:** with what is missing.
 - **Left to build**: needs with verdict build, each under the same bold line,
   with the reason and the
   queries tried, then every `JUST WRITE IT` item.
 - **Not checked**: always the access mode (`no-login` or `cli`) and the depth
-  (`readme` or `code`) by those exact names, then every search that failed or
+  (`readme` or `code`) by those exact names. Then the line `READMEs read:` in
+  English, with every `owner/repo` whose README you fetched in this run, copied
+  from your own `WebFetch` calls and separated by commas. Then every search that failed or
   was skipped, unread repos, and open questions. Say that no search failed or
   was skipped only if you ran all 3 queries for every need.
 
@@ -280,11 +288,16 @@ A section with nothing in it says "None".
 
 Before you send the report, check it once more:
 
-- Every repo named under `## Reuse` and `## Adapt`, alternatives included: find
-  your own `WebFetch` call for its README. If there is none, read it now or move
-  the repo to `## Not checked` as unread. A search result is not a README.
+- Write the `READMEs read:` line first, from your own `WebFetch` calls. Then
+  compare: every repo named under `## Reuse` and `## Adapt`, alternatives
+  included, must be on it. If one is not, read its README now or move the repo
+  to `## Not checked` as unread. Never add a repo to the line to make it fit.
 - Every need: it appears under exactly one of `## Reuse`, `## Adapt` and
-  `## Left to build`.
+  `## Left to build`, and none of these headings is in the report twice.
+- With `DEPTH: readme`, no entry says that code was not inspected, in any
+  language. Delete it where you wrote it.
+- `## Not checked` names no known tool you could still look up and read: do that
+  now, before you send.
 - With `DEPTH: code`, the first repo of every need: if you read no source file
   of it, read one now.
 - Every query you did not run is listed under `## Not checked`.

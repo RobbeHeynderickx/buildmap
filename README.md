@@ -97,11 +97,14 @@ WebFetch(domain:raw.githubusercontent.com)
 WebFetch(domain:github.com)
 ```
 
-For the CLI, allow only these two:
+For the CLI, allow only these two commands. On Windows, Claude Code can run them
+through PowerShell, so add those two lines there as well:
 
 ```
 Bash(gh search:*)
 Bash(gh auth status)
+PowerShell(gh search:*)
+PowerShell(gh auth status)
 ```
 
 Never allow all of `gh`. Your sign-in can write to your repos, and whatsleft

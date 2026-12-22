@@ -116,7 +116,8 @@ it, and the access also when the CLI is not available.
   change can be typed as a free answer. Apply what the user types. If they want
   a change without saying which, ask for it in plain text and wait.
 - **GitHub access:** no login (10 searches a minute) or GitHub CLI (30 a minute,
-  adds code search).
+  adds code search). Both can read READMEs and source files, so do not tie the
+  depth to this choice.
 - **Depth:** README only (fast) or code inspection too (slower, reads files
   remotely).
 
@@ -150,15 +151,23 @@ programming language. An empty "just write it" list is `- none`.
 
 Send only this block to the agent `whatsleft:whatsleft` (named `whatsleft` when
 installed by hand). Run it in the foreground (`run_in_background: false`) and
-wait for its report; set no timer. If neither exists, say so and stop.
+wait for its report; set no timer. If it is started in the background anyway,
+tell the user in one line that the scan is running and wait for the notice that
+it finished. Then do step 7 in full. If neither agent exists, say so and stop.
 
 ## 7. Deliver
 
-1. Look for `whatsleft-report-<YYYY-MM-DD>*.md` in the working folder with
+1. Compare the repos linked under `## Reuse` and `## Adapt` with the
+   `READMEs read:` line under `## Not checked`. For each linked repo that is not
+   on it, read its README yourself with `WebFetch`, as in step 3. If it supports
+   the entry, replace the quote by an exact line from it and add the repo to the
+   line. If not, or if it cannot be read, move the repo to `## Not checked` as
+   unread. Change nothing else in the report.
+2. Look for `whatsleft-report-<YYYY-MM-DD>*.md` in the working folder with
    `Glob`. Save the report with `Write` under the first free name:
    `whatsleft-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
    Never overwrite an earlier report.
-2. Open the saved file with `Read` and print exactly that as your final message:
+3. Open the saved file with `Read` and print exactly that as your final message:
    every line, the same heading levels, no summary. The first line of your
    message is the first line of the file, with no announcement before it. The
    only addition is one closing line that names the saved file. If saving
