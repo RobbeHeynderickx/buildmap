@@ -3,8 +3,9 @@
 ## What it does
 
 Describe a project or task, and this Claude Code plugin breaks it into the
-needs it has. It searches GitHub for each need, adds the well-known tools that
-a word search misses, and reads the best candidates before it recommends them.
+needs it has. It searches GitHub for each need, looks in the package registry of
+your language where it can, adds the well-known tools that a word search misses,
+and reads the best candidates on GitHub before it recommends them.
 You get back a build map that ends in the list of what is really left to build.
 
 Each need gets one of three verdicts:
@@ -65,10 +66,23 @@ the folder you are working in.
 [A real report](examples/report.md), unedited, for the command above. It comes
 from a run without a user, so its first line names the defaults it took.
 
-## What it sends to GitHub
+## What it sends
 
-Generic search terms and the names of the repos it reads. Nothing else: not
-your project's name, not your files.
+To GitHub: generic search terms and the names of the repos it reads. To the
+package registry of your project's language: generic search terms only. Nothing
+else: not your project's name, not your files.
+
+| Language | Registry |
+|---|---|
+| JavaScript, TypeScript | npm |
+| Rust | crates.io |
+| Ruby | RubyGems |
+| PHP | Packagist |
+| Go | pkg.go.dev |
+
+A registry only helps to find a repo. A package without a GitHub repo is not
+considered. Other languages, Python included, are searched on GitHub only: PyPI
+has no open search address.
 
 ## Limits
 
@@ -99,6 +113,19 @@ WebFetch(domain:api.github.com)
 WebFetch(domain:raw.githubusercontent.com)
 WebFetch(domain:github.com)
 ```
+
+And the registry of the language you work in:
+
+```
+WebFetch(domain:registry.npmjs.org)
+WebFetch(domain:crates.io)
+WebFetch(domain:rubygems.org)
+WebFetch(domain:packagist.org)
+WebFetch(domain:pkg.go.dev)
+```
+
+If you refuse a registry, the scan goes on with GitHub alone and the report says
+so.
 
 For the CLI, allow only these two commands. On Windows, Claude Code can run them
 through PowerShell, so add those two lines there as well:
