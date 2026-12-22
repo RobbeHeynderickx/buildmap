@@ -513,6 +513,10 @@ Before you send the report, check it once more:
   its README. If not, delete every mention of it there and decide that need again
   without it. Every repo after **Reference only:** is on the `READMEs read:`
   line.
+- A repo without a license is named in one place only: after **Reference only:**
+  under a need that ends as Build. Take it out of the summary paragraph, the
+  table, `## Whole-project matches` and `## Not checked`, and leave it out
+  altogether when a licensed repo covers its need.
 - Every need: it appears under exactly one of `## Reuse`, `## Adapt` and
   `## Left to build`, and none of these headings is in the report twice.
 - Every need under `## Left to build` has its **Closest:** line. If no repo was

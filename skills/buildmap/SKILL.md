@@ -210,7 +210,9 @@ stop.
    `buildmap-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
    Never overwrite an earlier report.
 3. Open the saved file with `Read` and print exactly that as your final message:
-   every line, the same heading levels, no summary. The first line of your
+   every line, the same heading levels, no summary. Print each heading once, where
+   the file has it, also when your reply is long: a heading that appears twice in
+   your message is an error. The first line of your
    message is the first line of the file, with no announcement before it. The
    only addition is one closing line that names the saved file. If saving
    failed, print the agent's report the same way and say that saving failed.
