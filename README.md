@@ -18,7 +18,7 @@ Each need gets one of three verdicts:
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add RobbeHeynderickx/buildmap
 /plugin install buildmap@buildmap
 /reload-plugins
 ```
