@@ -1,7 +1,7 @@
 {
   "name": "buildmap",
   "description": "Find out what already exists on GitHub before you build: per need, a verdict of use as-is, adapt, or build.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Robbe Heynderickx" },
   "license": "MIT",
   "keywords": ["github", "research", "reuse", "build-vs-buy"]

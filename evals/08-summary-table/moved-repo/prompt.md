@@ -1,6 +1,6 @@
 ---
 description: When the skill's last step moves an unread repo out of Reuse or Adapt, the table row follows. Needs no network - the README cannot be read on purpose.
-tags: [summary-table, no-network]
+tags: [summary-table, offline]
 max_turns: 10
 timeout_seconds: 300
 allowed_tools: [Skill]

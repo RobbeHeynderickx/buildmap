@@ -19,7 +19,7 @@ early access". Run from the root of the plugin, with the target (`.`) first and
 Offline cases, three runs each:
 
 ```
-claude plugin eval . --trust-plugin --no-publish --ablation none --tag offline -j 4 --allow-tools Write "WebFetch(domain:example.com)"
+claude plugin eval . --trust-plugin --no-publish --ablation none --tag offline -j 4 --allow-tools Write "WebFetch(domain:example.com)" "WebFetch(domain:example.org)"
 ```
 
 One case, by folder name:
@@ -148,7 +148,19 @@ there.
 
 ## Baseline
 
-Buildmap 0.1.0, 22 December 2026, Claude Opus 5.6 on Windows, no GitHub login.
+Buildmap 0.2.0, 22 December 2026, Claude Code 2.1.354 on Windows, no GitHub login,
+one run per case.
+
+| Group | Result |
+|---|---|
+| All 18 offline cases: `core/` and the folders named after each improvement | 1.00 each |
+| `recall/`, all 8 projects | 22 of 22 expected repos found |
+| `core/headless-scan` | not run with `plugin eval` on this version; full scans were checked by hand |
+
+The cases outside `core/` and `recall/` each test one improvement of 0.2.0 and
+carry the tag `offline` as well.
+
+Earlier, buildmap 0.1.0, same day, Claude Opus 5.6 on Windows, no GitHub login:
 
 | Case | Runs | Score |
 |---|---|---|

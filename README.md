@@ -97,7 +97,7 @@ as search terms.
 - Code inspection reads the first repo listed for each need, not every repo.
 - The report lists every README it read under "Not checked". A repo that is not
   on that list is not recommended.
-- A scan takes a few minutes: 5 to 10 in our tests, longest with ten needs.
+- A scan takes 9 to 11 minutes in our tests of this version.
 - A repo that has not been updated for a while is kept and marked, not dropped:
   many finished tools are rarely updated. The mark comes after 6 months for a
   tool tied to an outside service, API, AI model or fast-moving framework, after
