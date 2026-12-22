@@ -70,6 +70,12 @@ from a run without a user, so its first line names the defaults it took.
 Generic search terms and the names of the repos it reads. Nothing else: not
 your project's name, not your files.
 
+With the GitHub CLI signed in, it also searches your own repos with the same
+kind of generic terms, private ones included, to find what you built before. The
+README of a private repo is not read. The names of your own repos can appear in
+the report on your machine, so check it before you share it. They are never used
+as search terms.
+
 ## Limits
 
 - GitHub allows 10 searches a minute without a login and 30 with the CLI.
@@ -95,7 +101,9 @@ your project's name, not your files.
 ## Optional: the GitHub CLI and fewer prompts
 
 With the [GitHub CLI](https://cli.github.com) installed and signed in, searches
-are faster and code search is added. Without it, everything still works.
+are faster, code search is added and your own repos are checked first. Without
+it, everything else still works, and the report says that your own repos were
+not searched.
 
 To avoid repeated permission prompts, allow these in your Claude Code settings:
 

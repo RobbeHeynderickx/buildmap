@@ -328,7 +328,10 @@ synonym search. Never drop a need
 silently. Never recommend a dependency for a few lines of code: if you would
 tell the user that writing it is simpler, the verdict is Build. If
 `ALREADY HAVE` covers something, say so in the summary: what the user owns beats
-any repo.
+any repo. Name an `own repo` that covers a need there too. The skill has already
+looked at it: never search for it, look it up or fetch it, and never put its name
+in a query. An `own repo` that only may cover a need, and the note that the own
+GitHub repos were not searched, go under `## Not checked`.
 
 For every need with the verdict Build, pick the repos that came nearest, at most
 2, and for each the one thing that rules it out, such as a missing function, a

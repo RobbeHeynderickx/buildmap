@@ -11,6 +11,8 @@ Two rules hold in every step:
 
 - **Privacy.** Search terms and the hand-off contain generic capability words
   only. Never put the project's name, private identifiers or secrets in them.
+  One exception: the names of the user's own repos may stand in the hand-off,
+  under `ALREADY HAVE`. They never go into a search query.
 - **Language.** Reply in the language the user writes in.
 
 **Non-interactive runs.** If you do not have `AskUserQuestion`, this is a
@@ -43,6 +45,35 @@ step 2.
   there).
 - List the skills, agents and connectors visible in this session that could
   cover part of the project. Assume none exist.
+- Look for the user's own GitHub repos that could cover part of the project.
+
+For the own repos, first run `gh auth status`, exactly that, with nothing added
+to the command, unless the request already asks for no login. If it fails for any
+reason, or a `gh search` below is refused permission, the GitHub CLI is not
+available: remember the reason (not installed, signed out, or not permitted) for
+step 5.
+
+If the CLI is available, run at most 3 searches, each with 1 or 2 broad, generic
+words. The first is for the project's main purpose, the others for its largest
+parts. Every word must match and only the user's own repos are searched, so
+prefer 1 word, because a second word mostly hides repos that fit:
+
+`gh search repos --owner=@me --limit 5 --match name,description,readme --json fullName,description,isPrivate,url --jq '[.[]|.description|=.[0:200]]' -- <word> <word>`
+
+Read the README of each result that could cover part of the project, with
+`WebFetch` as in step 3. A description alone is not enough to call a need
+covered. Do not fetch a private repo: without a login its README cannot be read.
+
+- The README shows that it covers a need: write
+  `own repo <name> (covers: <need>)` in `ALREADY HAVE`.
+- It is private or its README cannot be read, but its description fits: write
+  `own repo <name> (may cover: <need>; README not read)` and keep the need in
+  the list to search.
+- The own repos could not be searched, because the CLI is not available, the
+  searches failed or the user asked for no login: write
+  `own GitHub repos not searched (<reason>)`. Never skip this silently.
+- The searches ran and no own repo fits: write
+  `own GitHub repos searched, none fits`.
 
 ## 3. Whole-project search
 
@@ -69,9 +100,10 @@ pass it on, because a description often promises more than the repo does:
 
 Drop a match whose README cannot be read or that does something else. Keep one
 that covers a good part of the project, also in another language: the user
-should know it exists. Say what it lacks. If one really covers the whole
-project, whether to stop there is the first question at the checkpoint in
-step 5. In a non-interactive run, continue without asking.
+should know it exists. Say what it lacks. Leave out the user's own repos: they
+belong in step 2. If a match really covers the whole project, whether to stop
+there is the first question at the checkpoint in step 5. In a non-interactive
+run, continue without asking.
 
 ## 4. Needs breakdown
 
@@ -97,21 +129,20 @@ Two kinds of need are not searched:
 
 ## 5. Checkpoint
 
-This is the only stop. First run `gh auth status`, exactly that, with nothing
-added to the command. If it fails for any reason, the GitHub CLI is not
-available: tell the user so with the reason (not installed, signed out, or not
-permitted) and use `no-login`.
+This is the only stop. If step 2 found that the GitHub CLI is not available, tell
+the user so with the reason, say that their own repos were not searched, and use
+`no-login`.
 
 Show the stack and the needs list, including covered and "just write it" items,
-so the user can correct them. If the stack is `unknown`, say that naming it
-gives better matches. Then make one `AskUserQuestion` call. It always holds the
+so the user can correct them. Name the own repos that cover or may cover a need.
+If the stack is `unknown`, say that naming it gives better matches. Then make one `AskUserQuestion` call. It always holds the
 needs list, the GitHub access and the depth, also when you think you know the
 answer. Leave out the access or the depth only when the request already names
 it, and the access also when the CLI is not available.
 
-- **Stop or continue**, as an extra first question, only if step 3 found a repo
-  that covers the whole project in a stack the user can use. If the user stops,
-  name the repo and what it lacks, and end without a scan or a file.
+- **Stop or continue**, as an extra first question, only if step 2 or 3 found a
+  repo that covers the whole project in a stack the user can use. If the user
+  stops, name the repo and what it lacks, and end without a scan or a file.
 - **Needs list:** is it right, or does something have to change? Say that a
   change can be typed as a free answer. Apply what the user types. If they want
   a change without saying which, ask for it in plain text and wait.
