@@ -271,9 +271,13 @@ language is `STACK`.
   the same verdict go together under it, so need 5 may come before need 4. For
   each repo give
   `owner/repo` as a link, why it fits, how to use it, the license, the last push
-  date, and one short quote from its README: a line `WebFetch` copied for you,
-  repeated exactly. Use quotation marks for such lines only, never for a summary
-  or for the wording of the need. No quote, no entry: a repo you cannot
+  date, and exactly one quote from its README: one unbroken piece of a line
+  `WebFetch` copied for you, at most 100 characters, repeated exactly. No `...`,
+  no square brackets, no two pieces joined, no code. Apart from
+  the quote in a **Warning:** line, these are the only text in quotation marks in
+  the whole report: a summary, a need, a setting or a
+  second remark from the README goes without them. No quote, no entry: a repo you
+  cannot
   quote is one you did not read. The `description` from a search result is not
   a README quote. Under Adapt, add **Gap:** with what is missing.
 - **Left to build**: needs with verdict build, each under the same bold line,
@@ -304,4 +308,7 @@ Before you send the report, check it once more:
   of it, read one now.
 - Every repo under `## Whole-project matches` has a license ("none" if GitHub
   shows none) and a last push date. If not, look them up now.
+- Look at every pair of quotation marks. It holds the one README quote of that
+  entry or the quote of a **Warning:** line, word for word as `WebFetch` copied
+  it, or you remove the marks.
 - Every query you did not run is listed under `## Not checked`.
