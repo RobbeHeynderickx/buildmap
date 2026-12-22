@@ -348,8 +348,9 @@ that in an entry: the depth under `## Not checked` already says it.
 
 At both depths, check the first repo you list for every need under `## Reuse` or
 `## Adapt`. The last push date is not enough: a bot or an unmerged branch also
-counts as a push. Once you know the first repos, read two pages for each, all in
-one batch:
+counts as a push. Read two pages for each. Spread these reads out: do them for a need
+right after you have read its first repo's README, never all together at the
+end, because GitHub refuses pages that are fetched in a burst:
 
 - `https://github.com/<owner>/<repo>/commits`. Ask `WebFetch`: "Copy the 10
   newest commits on this page, newest first, one per line: date as YYYY-MM-DD |
@@ -360,6 +361,17 @@ one batch:
   items of this feed, in order, one per line: the `updated` date as YYYY-MM-DD |
   title. Copy, do not guess. If the feed has no `entry`, answer: no releases. If
   this is an error, copy the status and message."
+
+If the commits page is refused (HTTP 429 or 403), do not retry it at once. Go
+on with your other work and retry it once near the end of the run. If it is
+refused again, read
+`https://api.github.com/repos/<owner>/<repo>/commits?per_page=3` instead: it
+has its own limit (60 calls an hour without a login, shared with file trees and
+repo lookups). Ask `WebFetch`: "For each object, in order, copy
+`commit.author.date` as YYYY-MM-DD | `commit.author.name` | the first line of
+`commit.message`. Copy, do not summarise or guess. If this is an error, copy the
+status and message." The line then rests on the 3 newest commits, not 10: say
+so in it. Write "not checked" only when both sources were refused, and name both.
 
 A real commit is a person changing what the tool does. Commits by a bot, merges
 of a bot's work, and changes to only documentation, license, CI, tests or the
