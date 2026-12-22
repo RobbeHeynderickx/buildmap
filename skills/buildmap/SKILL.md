@@ -162,7 +162,10 @@ it finished. Then do step 7 in full. If neither agent exists, say so and stop.
    on it, read its README yourself with `WebFetch`, as in step 3. If it supports
    the entry, replace the quote by an exact line from it and add the repo to the
    line. If not, or if it cannot be read, move the repo to `## Not checked` as
-   unread. Change nothing else in the report.
+   unread. If the table under `## Summary` links a repo you moved, link that
+   need's next repo there instead. If the need has no other repo, its row gets
+   verdict "Not checked" and repo "none", in English. Change nothing else in the
+   report.
 2. Look for `buildmap-report-<YYYY-MM-DD>*.md` in the working folder with
    `Glob`. Save the report with `Write` under the first free name:
    `buildmap-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
