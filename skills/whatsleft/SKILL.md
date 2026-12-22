@@ -158,7 +158,8 @@ wait for its report; set no timer. If neither exists, say so and stop.
    `Glob`. Save the report with `Write` under the first free name:
    `whatsleft-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
    Never overwrite an earlier report.
-2. Print the same report as your final message, unchanged: every line, the same
-   heading levels, no summary, nothing before it. The only addition allowed is
-   the non-interactive line, which is also in the saved file. Close with one
-   line that names the saved file, or says that saving failed.
+2. Open the saved file with `Read` and print exactly that as your final message:
+   every line, the same heading levels, no summary. The first line of your
+   message is the first line of the file, with no announcement before it. The
+   only addition is one closing line that names the saved file. If saving
+   failed, print the agent's report the same way and say that saving failed.
