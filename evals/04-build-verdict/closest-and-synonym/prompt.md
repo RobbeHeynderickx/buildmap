@@ -1,9 +1,9 @@
 ---
-description: A need with near-misses, one with nothing and one that is covered. Needs no network; every GitHub answer is in the prompt.
+description: A need with near-misses, one with nothing and one that is covered. Every GitHub answer is in the prompt, so it needs no network. Run it with --allow-tools "WebFetch(domain:example.com)"; the agent does not start without any of its tools, and this grant keeps it away from GitHub.
 tags: [build-verdict, offline]
 max_turns: 10
 timeout_seconds: 600
-allowed_tools: [Agent]
+allowed_tools: [Agent, WebFetch]
 ---
 
 Use the buildmap:buildmap agent with the hand-off below and print its report verbatim. There is no network in this run, so send the recorded GitHub answers along with the hand-off, word for word. The agent uses them instead of calling WebFetch: it decides which searches, lookups and READMEs it wants, as always, and takes each answer from the list. An answer from the list counts as a search that ran or a README that was read.
