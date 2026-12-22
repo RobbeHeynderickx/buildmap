@@ -310,8 +310,9 @@ language is `STACK`.
   of the latest release, or that there are none. Then whether there were real
   commits since `CUTOFF`: yes, with the date of the newest real one; or no, with
   the date of the newest commit and, if that is after `CUTOFF`, what the 10 newest
-  were instead, such as bot updates. Write "not checked" for a fact whose page
-  you could not read. Never fill it in from the push date or from memory, and
+  were instead, such as bot updates. Give the date itself, never the word
+  `CUTOFF`. Write "not checked" for a fact whose page you could not read. Never
+  fill it in from the push date or from memory, and
   describe commits in your own words instead of quoting their titles. The line
   comes on top of the last push date, which every entry still gives.
 - **Left to build**: needs with verdict build, each under the same bold line,
