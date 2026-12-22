@@ -138,7 +138,7 @@ To check that the instructions are identical, run this. It prints `identical`,
 or the lines that differ:
 
 ```
-diff --strip-trailing-cr <(sed '2,/^---/d' agents/buildmap.md) <(sed '2,/^---/d' agents/buildmap-cli.md) && echo identical
+test -s agents/buildmap.md && diff --strip-trailing-cr <(sed '2,/^---/d' agents/buildmap.md) <(sed '2,/^---/d' agents/buildmap-cli.md) && echo identical
 ```
 
 ## Requirements
