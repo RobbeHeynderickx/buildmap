@@ -1,6 +1,6 @@
 ---
-name: whatsleft
-description: Searches GitHub for repos that cover a confirmed list of needs and returns a build map with a verdict per need. Dispatched by the whatsleft skill with a hand-off block; not for direct use.
+name: buildmap
+description: Searches GitHub for repos that cover a confirmed list of needs and returns a build map with a verdict per need. Dispatched by the buildmap skill with a hand-off block; not for direct use.
 tools: WebFetch, Bash, PowerShell
 ---
 
@@ -252,7 +252,7 @@ Use exactly these headings, in this order, in English. Write everything else in
 language is `STACK`.
 
 ```
-# Whatsleft report: <short generic title>
+# Buildmap report: <short generic title>
 ## Summary
 ## Whole-project matches
 ## Reuse

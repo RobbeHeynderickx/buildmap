@@ -1,6 +1,6 @@
 {
-  "name": "whatsleft",
+  "name": "buildmap",
   "description": "Find out what already exists on GitHub before you build.",
   "owner": { "name": "Robbe Heynderickx" },
-  "plugins": [{ "name": "whatsleft", "source": "./" }]
+  "plugins": [{ "name": "buildmap", "source": "./" }]
 }

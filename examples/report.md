@@ -1,6 +1,6 @@
 > Non-interactive run: nobody was asked (access: no-login, depth: readme). GitHub CLI was not available: the `gh auth status` command was not permitted this run.
 
-# Whatsleft report: Community tool-lending library (FastAPI / Vue 3 / PostgreSQL)
+# Buildmap report: Community tool-lending library (FastAPI / Vue 3 / PostgreSQL)
 
 ## Summary
 A good half of this project can lean on existing, well-maintained libraries. Member login (fastapi-users / AuthX), the reservation calendar (FullCalendar), QR-code printable labels (blabel + python-qrcode) and the nightly PostgreSQL backup (docker-postgres-backup-local) are all solved problems with strong, stack-compatible tools, so those are Reuse. Image handling (Pillow) and the scheduled-reminder engine (APScheduler) each cover most of a need but leave glue for you, so they are Adapt. The item catalogue/inventory itself has no reusable FastAPI/Vue library — the big inventory systems found are standalone apps on other stacks — so that is domain CRUD you build yourself, together with the overdue-detection query. `ALREADY HAVE` was "nothing found", so nothing here is redundant. Both whole-project matches cover the lending/booking core but on other stacks (Ruby/Clojure, Ruby on Rails) and neither reaches the full feature set.

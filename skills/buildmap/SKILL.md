@@ -1,11 +1,11 @@
 ---
-name: whatsleft
+name: buildmap
 description: Before building a project or task, find out which parts already exist on GitHub. Returns a build map with a verdict per need (use as-is, adapt, build). Use when the user asks what already exists, what to reuse, or to scan GitHub for a project idea.
 argument-hint: <project or task description> [folder]
 ---
 
 Find out what already exists on GitHub before anything gets built. You prepare
-the scan and talk to the user; the whatsleft agent does the searching.
+the scan and talk to the user; the buildmap agent does the searching.
 
 Two rules hold in every step:
 
@@ -149,7 +149,7 @@ hobby, a club or "I want" does not make it `personal`. `STACK` comes from
 step 4. `REPLY LANGUAGE` is the human language the user writes in, never a
 programming language. An empty "just write it" list is `- none`.
 
-Send only this block to the agent `whatsleft:whatsleft` (named `whatsleft` when
+Send only this block to the agent `buildmap:buildmap` (named `buildmap` when
 installed by hand). Run it in the foreground (`run_in_background: false`) and
 wait for its report; set no timer. If it is started in the background anyway,
 tell the user in one line that the scan is running and wait for the notice that
@@ -163,9 +163,9 @@ it finished. Then do step 7 in full. If neither agent exists, say so and stop.
    the entry, replace the quote by an exact line from it and add the repo to the
    line. If not, or if it cannot be read, move the repo to `## Not checked` as
    unread. Change nothing else in the report.
-2. Look for `whatsleft-report-<YYYY-MM-DD>*.md` in the working folder with
+2. Look for `buildmap-report-<YYYY-MM-DD>*.md` in the working folder with
    `Glob`. Save the report with `Write` under the first free name:
-   `whatsleft-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
+   `buildmap-report-<YYYY-MM-DD>.md`, then `-2`, `-3` and so on before `.md`.
    Never overwrite an earlier report.
 3. Open the saved file with `Read` and print exactly that as your final message:
    every line, the same heading levels, no summary. The first line of your

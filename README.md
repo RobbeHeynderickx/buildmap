@@ -1,4 +1,4 @@
-# whatsleft
+# buildmap
 
 ## What it does
 
@@ -19,27 +19,27 @@ In Claude Code:
 
 ```
 /plugin marketplace add <owner>/<repo>
-/plugin install whatsleft@whatsleft
+/plugin install buildmap@buildmap
 /reload-plugins
 ```
 
 By hand, without the plugin commands:
 
-- copy `agents/whatsleft.md` to `~/.claude/agents/`
-- copy the folder `skills/whatsleft/` to `~/.claude/skills/`
+- copy `agents/buildmap.md` to `~/.claude/agents/`
+- copy the folder `skills/buildmap/` to `~/.claude/skills/`
 
-The command is then `/whatsleft` instead of `/whatsleft:whatsleft`.
+The command is then `/buildmap` instead of `/buildmap:buildmap`.
 
 ## Use
 
 ```
-/whatsleft:whatsleft <description> [folder]
+/buildmap:buildmap <description> [folder]
 ```
 
 For example:
 
 ```
-/whatsleft:whatsleft a self-hosted web app for a neighbourhood tool library where members borrow tools. Python FastAPI backend, Vue 3 frontend, PostgreSQL. It needs member login, an item catalogue with photo upload, reservations on a calendar, printed QR code labels for the tools, overdue reminders by email and a nightly database backup
+/buildmap:buildmap a self-hosted web app for a neighbourhood tool library where members borrow tools. Python FastAPI backend, Vue 3 frontend, PostgreSQL. It needs member login, an item catalogue with photo upload, reservations on a calendar, printed QR code labels for the tools, overdue reminders by email and a nightly database backup
 ```
 
 Name the programming language or platform if you have one: matches are then
@@ -57,7 +57,7 @@ make two choices for this run:
 Name a choice in your request ("no login", "with code inspection") and it will
 not ask for it. If a repo already does the whole project, you can stop there.
 
-The report appears in the chat and is saved as `whatsleft-report-<date>.md` in
+The report appears in the chat and is saved as `buildmap-report-<date>.md` in
 the folder you are working in.
 
 ## Example
@@ -110,7 +110,7 @@ PowerShell(gh search:*)
 PowerShell(gh auth status)
 ```
 
-Never allow all of `gh`. Your sign-in can write to your repos, and whatsleft
+Never allow all of `gh`. Your sign-in can write to your repos, and buildmap
 reads text written by strangers. It only ever needs to search.
 
 ## What it never does
