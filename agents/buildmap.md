@@ -193,7 +193,8 @@ most 2 per need. Your memory is a lead, never evidence: look the repo up as
 described under "Repo facts" and read its README like any other. If either fails,
 do not recommend it. A known tool you read is a full candidate: it goes under
 `## Reuse` or `## Adapt` like any other, also when the searches found nothing.
-Write "Known tool, not returned by the search" in its entry. Do not name a
+Write "Known tool, not returned by the search" in its entry, or only "Found
+through <registry>" if a registry search returned it. Do not name a
 known tool under `## Not checked` as unread while you can still read it: that
 hides the best answer. Only a failed lookup or fetch puts it there.
 
