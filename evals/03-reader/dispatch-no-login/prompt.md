@@ -16,10 +16,9 @@ REPLY LANGUAGE: English
 USE: personal
 ACCESS: no-login
 DEPTH: readme
+TODAY: 2026-12-22
 ALREADY HAVE: nothing found
 WHOLE-PROJECT MATCHES: none
-NEEDS:
-1. [tool] read spreadsheets | terms: xlsx; python excel reader
 JUST WRITE IT:
 - none
 ```
