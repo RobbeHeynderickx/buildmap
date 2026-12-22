@@ -202,7 +202,9 @@ an alternative in another repo's entry: read it first, or name it under
 `## Not checked`.
 
 Read each repo under `WHOLE-PROJECT MATCHES` the same way, at most 2. They were
-found by a search and nobody has opened them yet. Say for each what you found:
+found by a search and nobody has opened them yet. Look up their license and
+last push date as described under "Repo facts", also when their stack does not
+fit: the hand-off does not contain them. Say for each what you found:
 it covers the whole project, most of it, or less than its description
 suggests. If one really covers the whole project, lead the summary with that.
 
@@ -300,4 +302,6 @@ Before you send the report, check it once more:
   now, before you send.
 - With `DEPTH: code`, the first repo of every need: if you read no source file
   of it, read one now.
+- Every repo under `## Whole-project matches` has a license ("none" if GitHub
+  shows none) and a last push date. If not, look them up now.
 - Every query you did not run is listed under `## Not checked`.

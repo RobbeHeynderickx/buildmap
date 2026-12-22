@@ -74,6 +74,8 @@ your project's name, not your files.
 - GitHub allows 10 searches a minute without a login and 30 with the CLI.
 - Without a login, GitHub allows 60 repo lookups and file-tree reads an hour.
 - Code inspection reads the first repo listed for each need, not every repo.
+- The report lists every README it read under "Not checked". A repo that is not
+  on that list is not recommended.
 - A scan takes a few minutes: 5 to 10 in our tests, longest with ten needs.
 - A repo with no push in the last 12 months is kept and marked, not dropped:
   many finished tools are rarely updated. Archived and unlicensed repos are
