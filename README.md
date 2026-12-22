@@ -3,7 +3,8 @@
 ## What it does
 
 Describe a project or task, and this Claude Code plugin breaks it into the
-needs it has. It searches GitHub for each need and reads the best candidates.
+needs it has. It searches GitHub for each need, adds the well-known tools that
+a word search misses, and reads the best candidates before it recommends them.
 You get back a build map that ends in the list of what is really left to build.
 
 Each need gets one of three verdicts:
@@ -37,7 +38,7 @@ The command is then `/whatsleft` instead of `/whatsleft:whatsleft`.
 For example:
 
 ```
-/whatsleft:whatsleft a command-line tool in Node.js that converts markdown files to PDF with a custom theme
+/whatsleft:whatsleft a self-hosted web app for a neighbourhood tool library where members borrow tools. Python FastAPI backend, Vue 3 frontend, PostgreSQL. It needs member login, an item catalogue with photo upload, reservations on a calendar, printed QR code labels for the tools, overdue reminders by email and a nightly database backup
 ```
 
 Name the programming language or platform if you have one: matches are then
@@ -52,12 +53,16 @@ make two choices for this run:
 | GitHub access | No login, or the GitHub CLI | The CLI if it is installed and signed in, otherwise no login |
 | Depth | README only, or code inspection too | README only |
 
+Name a choice in your request ("no login", "with code inspection") and it will
+not ask for it. If a repo already does the whole project, you can stop there.
+
 The report appears in the chat and is saved as `whatsleft-report-<date>.md` in
 the folder you are working in.
 
 ## Example
 
-[A real report](examples/report.md), unedited, for the command above.
+[A real report](examples/report.md), unedited, for the command above. It comes
+from a run without a user, so its first line names the defaults it took.
 
 ## What it sends to GitHub
 
@@ -67,15 +72,17 @@ your project's name, not your files.
 ## Limits
 
 - GitHub allows 10 searches a minute without a login and 30 with the CLI.
-- Code inspection without a login is limited to 60 file-tree reads an hour.
-- A scan takes a few minutes: 5 to 9 in our tests, longest with ten needs.
+- Without a login, GitHub allows 60 repo lookups and file-tree reads an hour.
+- Code inspection reads the first repo listed for each need, not every repo.
+- A scan takes a few minutes: 5 to 10 in our tests, longest with ten needs.
 - A repo with no push in the last 12 months is kept and marked, not dropped:
   many finished tools are rarely updated. Archived and unlicensed repos are
   dropped.
-- A search that is refused or fails is retried once. Searches that were skipped
-  are listed in the report under "Not checked".
-- Claude reads pages through a small model that can misread a detail. Check the
-  license yourself before you depend on a repo.
+- A search that is refused or fails is retried once. The search for newer tools
+  is skipped when a maintained repo already fits the need. Every skipped search
+  is listed in the report under "Not checked".
+- Claude reads pages through a small model that can misread a detail or slightly
+  reword a quote. Check the license yourself before you depend on a repo.
 
 ## Optional: the GitHub CLI and fewer prompts
 
