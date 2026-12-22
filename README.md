@@ -20,6 +20,7 @@ In Claude Code:
 ```
 /plugin marketplace add <owner>/<repo>
 /plugin install whatsleft@whatsleft
+/reload-plugins
 ```
 
 By hand, without the plugin commands:
