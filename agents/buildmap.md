@@ -181,17 +181,37 @@ look them up. Never fill them in from memory.
 ## Filter
 
 Check every result yourself, because the search's own filters do not always
-apply. Drop a repo when it is archived or has no license. Do not drop a repo
-because its last push is before `CUTOFF`: many finished tools are rarely
-updated. Keep it and add to its entry "No push since <date>: check that it is
-still maintained." The license field is sometimes misread: when it is empty or
-`NOASSERTION` on a repo that fits the need, look at
+apply. Drop a repo when it is archived, and set it apart when it has no license
+(see below). Do not drop a repo because its last push is before `CUTOFF`: many
+finished tools are rarely updated. Keep it and add to its entry "No push since
+<date>: check that it is still maintained." The license field is sometimes
+misread: when it is empty or `NOASSERTION` on a repo that fits the need, look at
 `https://github.com/<owner>/<repo>` once before you drop or recommend it.
 
 - `USE: commercial` or `unknown`: keep copyleft licenses (GPL, AGPL, LGPL) and
   flag them "check before commercial use".
 - A license file GitHub cannot name ("Other", `NOASSERTION`): keep the repo and
   write "license unclear, read it first".
+- A license stated only in the README, while GitHub shows none: keep the repo and
+  write which license it is and that only the README states it.
+
+**No license.** A repo has no license when GitHub shows none and its README
+states none for the repo itself. Nobody may copy it or depend on it, whatever its
+stars, and "free" or "open source" in its text is not a license. This also holds
+for a known tool and a whole-project match.
+
+- Never name it under `## Reuse` or `## Adapt`: not as an entry, not as an
+  alternative, not as a way to fill a **Gap:**, not in a note that says you left
+  it out. Do not name it in the summary either.
+- Decide the verdict as if it did not exist. It takes no place among the repos
+  you read and list for a need.
+- If the need then ends as Build, read the READMEs of the 2 best unlicensed repos
+  that fit it, as described under "Verify fit", and name the ones that really
+  fit as **Reference only:** (see "Report"). At most 2 per need, and never one
+  you did not read.
+- If a licensed repo covers the need, wholly or in part, do not mention the
+  unlicensed ones or that you left them out, however many stars they have. If you
+  read one, only the `READMEs read:` line names it.
 
 ## Verify fit
 
@@ -330,13 +350,18 @@ language is `STACK`.
   quote is one you did not read. The `description` from a search result is not
   a README quote. Under Adapt, add **Gap:** with what is missing.
 - **Left to build**: needs with verdict build, each under the same bold line,
-  with, in this order: the reason; a line that starts with **Closest:**; the
-  queries tried, with the synonym search marked as such. After the needs, every
-  `JUST WRITE IT` item, without a **Closest:** line. **Closest:** names the
-  repos you picked under "Verdict", each as a link with the one thing that rules
-  it out, in your own words and without a quote. Write (not read) in English
-  after a repo whose README you did not read in this run. If nothing came near,
-  say so on that line.
+  with, in this order: the reason; a line that starts with **Closest:**; if the
+  Filter leaves unlicensed repos for the need, a line that starts with
+  **Reference only:**; the queries tried, with the synonym search marked as
+  such. After the needs, every `JUST WRITE IT` item, without a **Closest:**
+  line. **Closest:** names the repos you picked under "Verdict", each as a link
+  with the one thing that rules it out, in your own words and without a quote.
+  Write (not read) in English after a repo whose README you did not read in
+  this run. If nothing came near, say so on that line. **Reference only:**
+  names each unlicensed repo as a link, with what its approach is, and that it
+  has no license, so read it for the approach, do not copy or depend on it. No
+  quote. A repo stands on one of the two lines only: an unlicensed repo goes
+  after **Reference only:**, never after **Closest:**.
 - **Not checked**: always the access mode (`no-login` or `cli`) and the depth
   (`readme` or `code`) by those exact names. Then the line `READMEs read:` in
   English, with every `owner/repo` whose README you fetched in this run, copied
@@ -358,6 +383,11 @@ Before you send the report, check it once more:
   fetch fails, or for any other need, write (not read) right after its link and
   give only what its search result shows as the thing that rules it out: no
   language or platform that is not in there.
+- Every repo named under `## Reuse` and `## Adapt`, in an entry, an alternative, a
+  gap or a note: you saw its license in a search result, on its GitHub page or in
+  its README. If not, delete every mention of it there and decide that need again
+  without it. Every repo after **Reference only:** is on the `READMEs read:`
+  line.
 - Every need: it appears under exactly one of `## Reuse`, `## Adapt` and
   `## Left to build`, and none of these headings is in the report twice.
 - Every need under `## Left to build` has its **Closest:** line. If no repo was
