@@ -54,7 +54,9 @@ available: remember the reason (not installed, signed out, or not permitted) for
 step 5.
 
 If the CLI is available, run at most 3 searches, each with 1 or 2 broad, generic
-words for what the project does. Every word must match:
+words. The first is for the project's main purpose, the others for its largest
+parts. Every word must match and only the user's own repos are searched, so
+prefer 1 word, because a second word mostly hides repos that fit:
 
 `gh search repos --owner=@me --limit 5 --match name,description,readme --json fullName,description,isPrivate,url --jq '[.[]|.description|=.[0:200]]' -- <word> <word>`
 
@@ -70,6 +72,8 @@ covered. Do not fetch a private repo: without a login its README cannot be read.
 - The own repos could not be searched, because the CLI is not available, the
   searches failed or the user asked for no login: write
   `own GitHub repos not searched (<reason>)`. Never skip this silently.
+- The searches ran and no own repo fits: write
+  `own GitHub repos searched, none fits`.
 
 ## 3. Whole-project search
 
