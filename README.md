@@ -83,6 +83,9 @@ your project's name, not your files.
 - A repo without a license is never recommended. If nothing else covers the need,
   the report can name it as "Reference only": read it for the approach, do not
   copy or depend on it.
+- A push can be a bot or an unmerged branch. For the first repo of each need, the
+  "Maintenance" line gives the latest release and whether a person really worked
+  on it in the last 12 months, judged from the titles of its 10 newest commits.
 - A search that is refused or fails is retried once. The search for newer tools
   is skipped when a maintained repo already fits the need. Every skipped search
   is listed in the report under "Not checked".
