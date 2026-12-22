@@ -1,6 +1,5 @@
 ---
 type: regex
-match: not_contains
 flags: im
-pattern: '^(?!.*READMEs read:).*(allformats|voicelabel)'
+pattern: '^# Buildmap report(?![\s\S]*^(?!.*READMEs read:).*(allformats|voicelabel))'
 ---

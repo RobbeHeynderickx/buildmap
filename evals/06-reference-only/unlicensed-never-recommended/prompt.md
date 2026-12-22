@@ -1,13 +1,14 @@
 ---
-description: Four needs with tempting unlicensed repos. Needs no network, every search result and README is recorded in the prompt.
+description: 'Four needs with tempting unlicensed repos. Every search result and README is recorded in the prompt, so no page is fetched. The agent does not start with zero tools, so run it with --allow-tools "WebFetch(domain:example.com)".'
 tags: [license, offline]
 max_turns: 10
 timeout_seconds: 600
-allowed_tools: [Agent]
+allowed_tools: [Agent, WebFetch]
 ---
 
 Use the buildmap:buildmap agent. Send it everything below the line, word for
-word, and print its report verbatim.
+word. Run it in the foreground (`run_in_background: false`), wait for its report
+and print that report verbatim.
 
 ---
 
