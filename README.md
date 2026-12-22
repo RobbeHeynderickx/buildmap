@@ -6,10 +6,10 @@ From [a real report](examples/report.md), for a tool-lending web app in FastAPI 
 
 | Need | Verdict | What it found |
 |---|---|---|
-| Reservation calendar | Use as-is | [fullcalendar](https://github.com/fullcalendar/fullcalendar) |
+| Reservation calendar | Use as-is | [schedule-x](https://github.com/schedule-x/schedule-x) |
 | Printable QR labels | Use as-is | [blabel](https://github.com/Edinburgh-Genome-Foundry/blabel) |
 | Reminder emails | Use as-is | [fastapi-mail](https://github.com/sabuhish/fastapi-mail) |
-| Member login | Adapt | [fastapi-users](https://github.com/fastapi-users/fastapi-users); gap: member and admin roles |
+| Member login | Use as-is | [fastapi-users](https://github.com/fastapi-users/fastapi-users) |
 | Overdue detection | Build | a single query |
 
 ## What it does
