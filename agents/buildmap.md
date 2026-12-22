@@ -355,7 +355,21 @@ language is `STACK`.
 ## Not checked
 ```
 
-- **Summary**: one paragraph on how much of the project already exists.
+- **Summary**: one paragraph on how much of the project already exists. Then,
+  after an empty line, a markdown table with three columns: need, verdict, best
+  repo. Its headers and the needs are in `REPLY LANGUAGE`; the verdicts and "none"
+  stay in English, exactly as written here. One row per need, in this order:
+  - every need under `NEEDS`, in hand-off order, as `<number>. <need>`. The
+    verdict is Use as-is, Adapt or Build, the same as the heading the need is
+    under. The best repo is the first repo in that need's entry, as a link; with
+    verdict Build it is always "none", also when you name a repo there.
+  - every `JUST WRITE IT` item, with verdict "Build: just write it" and "none".
+    The item `none` gets no row.
+  - every need that `ALREADY HAVE` covers, such as run tests for "pytest (covers:
+    run tests)", unless it already has a row. The verdict is "Already have: <what
+    covers it>", the repo "none".
+
+  Write the cells without quotation marks and without a `|` inside them.
 - **Whole-project matches**: each match from the hand-off, and any known tool
   you added for the whole project, as a link, with what you found when you read it, the
   license and the last push date, or "None".
@@ -427,6 +441,10 @@ Before you send the report, check it once more:
   `## Left to build`, and none of these headings is in the report twice.
 - Every need under `## Left to build` has its **Closest:** line. If no repo was
   left for the need, its synonym search is among the queries: if not, run it now.
+- The table under `## Summary`: go through `NEEDS`, `JUST WRITE IT` and
+  `ALREADY HAVE` in the hand-off. Everything in them that gets a row has exactly
+  one. The verdict matches the heading the need is under, and the link is the
+  first repo in that need's entry. If you moved a repo or a need, correct its row.
 - With `DEPTH: readme`, no entry says that code was not inspected, in any
   language. Delete it where you wrote it.
 - `## Not checked` names no known tool you could still look up and read: do that
