@@ -245,6 +245,13 @@ tell the user that writing it is simpler, the verdict is Build. If
 `ALREADY HAVE` covers something, say so in the summary: what the user owns beats
 any repo.
 
+Give every Build need, and the gap of every Adapt entry, one size: `small`
+(hours), `medium` (days) or `large` (weeks). It is an estimate for an
+experienced developer who knows `STACK`, never a promise. For a gap, size only
+what is missing. Between two sizes, take the larger. Hours, days and weeks are
+there to help you choose the word: the report never gives a length of time, a
+cost or any other number for the work.
+
 ## Report
 
 Use exactly these headings, in this order, in English. Write everything else in
@@ -279,10 +286,14 @@ language is `STACK`.
   second remark from the README goes without them. No quote, no entry: a repo you
   cannot
   quote is one you did not read. The `description` from a search result is not
-  a README quote. Under Adapt, add **Gap:** with what is missing.
+  a README quote. Under Adapt, add **Gap:** with what is missing, and end that
+  line with its size, not bold: `Effort: medium (estimate)`.
 - **Left to build**: needs with verdict build, each under the same bold line,
-  with the reason and the
-  queries tried, then every `JUST WRITE IT` item.
+  with the reason, then
+  `**Effort:** medium (estimate): <the one or two parts that make it hard>`,
+  then the queries tried. After the needs comes every `JUST WRITE IT` item,
+  without an effort line. In both places the size word and `(estimate)` stay in
+  English, like the labels; the hard parts are in `REPLY LANGUAGE`.
 - **Not checked**: always the access mode (`no-login` or `cli`) and the depth
   (`readme` or `code`) by those exact names. Then the line `READMEs read:` in
   English, with every `owner/repo` whose README you fetched in this run, copied
@@ -311,4 +322,7 @@ Before you send the report, check it once more:
 - Look at every pair of quotation marks. It holds the one README quote of that
   entry or the quote of a **Warning:** line, word for word as `WebFetch` copied
   it, or you remove the marks.
+- Every need under `## Left to build` has an **Effort:** line and every **Gap:**
+  line ends with a size, each with `(estimate)`. None of them names a length of
+  time, and no `JUST WRITE IT` item has one.
 - Every query you did not run is listed under `## Not checked`.
